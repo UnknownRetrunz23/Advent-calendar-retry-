@@ -1,0 +1,44 @@
+
+-- 🔴🟢 RED & GREEN HOTEL
+-- Roblox Studio
+
+local Workspace = game:GetService("Workspace")
+
+local RED = Color3.fromRGB(220, 25, 35)
+local GREEN = Color3.fromRGB(20, 190, 65)
+
+local function colorPart(part)
+    if not part:IsA("BasePart") then return end
+
+    -- Keep lights, special effects and transparent objects unchanged
+    if part.Transparency > 0.8 then return end
+
+    local position = part.Position
+
+    -- Alternate colors based on room position
+    local roomNumber = math.floor(position.Z / 100)
+    local side = math.floor(position.X / 50)
+
+    if (roomNumber + side) % 2 == 0 then
+        part.Color = RED
+    else
+        part.Color = GREEN
+    end
+end
+
+-- Color existing hotel parts
+for _, obj in ipairs(Workspace:GetDescendants()) do
+    if obj:IsA("BasePart") then
+        colorPart(obj)
+    end
+end
+
+-- Color newly generated rooms
+Workspace.DescendantAdded:Connect(function(obj)
+    if obj:IsA("BasePart") then
+        task.wait(0.1)
+        colorPart(obj)
+    end
+end)
+
+print("🔴🟢 RED & GREEN HOTEL ACTIVATED!")
